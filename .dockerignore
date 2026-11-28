@@ -1,0 +1,11 @@
+data/
+mlruns/
+notebooks/
+screenshots/
+.git/
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.pdf
+*.docx
