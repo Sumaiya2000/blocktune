@@ -1,0 +1,9 @@
+# Slim dependency set for the Docker prediction app (torch is installed separately as CPU-only)
+numpy>=1.26
+pandas>=2.0
+pyyaml>=6.0
+matplotlib>=3.8
+gymnasium>=0.29
+stable-baselines3>=2.3
+streamlit>=1.35
+openpyxl>=3.1

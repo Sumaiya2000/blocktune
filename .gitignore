@@ -1,0 +1,28 @@
+# data is downloaded by src/data_download.py, never committed
+data/*
+!data/.gitkeep
+
+# python / environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# checkpoints and large generated files
+*.ckpt
+*.pth
+checkpoints/
+logs/
+tensorboard/
+mlflow.db
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# NOTE: mlruns/ is intentionally NOT ignored (MLflow evidence is required).
+# models/ keeps only the small final models (< 5 MB) so the Docker app works after cloning.
