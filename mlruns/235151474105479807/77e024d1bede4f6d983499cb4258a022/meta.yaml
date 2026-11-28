@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/blocktune/mlruns/235151474105479807/77e024d1bede4f6d983499cb4258a022/artifacts
+end_time: 1795860541956
+entry_point_name: ''
+experiment_id: '235151474105479807'
+lifecycle_stage: active
+run_id: 77e024d1bede4f6d983499cb4258a022
+run_name: ppo_lr3e-4_g0.95
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795860330170
+status: 3
+tags: []
+user_id: Sumaiya

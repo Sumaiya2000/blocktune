@@ -1,0 +1,101 @@
+# BlockTune configuration
+# Every script reads this file. Change values here instead of editing code.
+
+seed: 42
+
+data:
+  # blockchain.com public charts API (same source as https://www.blockchain.com/explorer/assets/btc)
+  api_url: "https://api.blockchain.info/charts/{chart}"
+  timespan: "3years"          # how much history to download
+  charts:
+    - n-transactions            # confirmed transactions per day
+    - n-transactions-per-block  # average transactions per block
+    - avg-block-size            # MB per block
+    - mempool-count             # unconfirmed transactions waiting
+    - mempool-size              # bytes waiting in the mempool
+    - transaction-fees          # total fees paid per day (BTC)
+    - miners-revenue            # miner revenue per day (USD)
+    - avg-confirmation-time     # minutes
+    - difficulty
+    - hash-rate
+  raw_dir: "data/raw"
+  processed_file: "data/processed/network_daily.csv"
+  test_fraction: 0.2          # most recent 20% of days are held out for evaluation
+
+simulator:
+  base_limit_wu: 4000000      # today's consensus cap (4M weight units)
+  min_limit_wu: 1000000       # action range: 1M ...
+  max_limit_wu: 16000000      # ... 16M weight units
+  blocks_per_episode: 144     # one simulated day (10-minute target spacing)
+  block_interval_s: 600
+  weight_per_byte: 2.5        # SegWit conversion: ~1.6 MB block is ~4M WU
+  subsidy_btc: 3.125          # block subsidy after the April 2024 halving
+  fee_sigma: 1.1              # spread of the log-normal fee-rate distribution
+  intraday_amplitude: 0.25    # day/night demand swing
+  surge_prob: 0.03            # chance per block that a demand surge starts
+  surge_multiplier: [1.4, 2.5]
+  surge_length: [6, 30]       # blocks
+  mempool_cap_tx: 200000      # lowest fee-rate tx are evicted above this
+  propagation_base_s: 0.5     # stale-block model: delay = base + k * MWU
+  propagation_per_mwu_s: 0.5
+
+reward:
+  # r = w_rev*revenue + w_util*utilization - w_wait*backlog - w_size*size_cost - w_smooth*|change|
+  w_rev: 0.5
+  w_util: 1.0
+  w_wait: 1.0
+  w_size: 0.5
+  w_smooth: 0.2
+
+training:
+  total_timesteps: 30000
+  eval_every: 5000            # timesteps between validation checks logged to MLflow
+  eval_episodes: 5
+  experiment_name: "BlockTune-RL-training"
+  # At least two runs with different settings (required by the guidelines)
+  experiments:
+    - name: sac_lr3e-4_g0.95
+      algo: sac
+      learning_rate: 0.0003
+      gamma: 0.95
+      batch_size: 256
+      net_arch: [128, 128]
+    - name: sac_lr1e-3_g0.99
+      algo: sac
+      learning_rate: 0.001
+      gamma: 0.99
+      batch_size: 256
+      net_arch: [256, 256]
+    - name: ppo_lr3e-4_g0.95
+      algo: ppo
+      learning_rate: 0.0003
+      gamma: 0.95
+      batch_size: 144             # must divide n_steps (1440)
+      net_arch: [128, 128]
+
+dl_baseline:
+  experiment_name: "BlockTune-LSTM-baseline"
+  window: 12                  # past blocks fed to the LSTM
+  horizon: 6                  # forecast target: mean demand over the next 6 blocks (~1 hour)
+  hidden_size: 64
+  epochs: 15
+  batch_size: 256
+  learning_rate: 0.001
+  train_episodes: 150
+  margin: 0.05                # limit = forecast * (1 + margin) + clear * backlog
+  backlog_clear: 0.10
+
+rule_baseline:
+  util_high: 0.95
+  util_low: 0.60
+  backlog_blocks: 1.0
+  step_up: 0.10
+  step_down: 0.05
+
+evaluation:
+  experiment_name: "BlockTune-evaluation"
+  episodes: 30
+  results_csv: "artifacts/eval_results.csv"
+
+mlflow:
+  tracking_dir: "mlruns"
