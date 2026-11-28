@@ -22,7 +22,7 @@ This project extends our 2023 BSc thesis ("A Scalable Bitcoin Blockchain Network
 
 * **Source:** blockchain.com Bitcoin charts (https://www.blockchain.com/explorer/assets/btc), fetched through the public Charts API `https://api.blockchain.info/charts/<chart>?timespan=3years&format=json`.
 * **Charts used (daily):** `n-transactions`, `n-transactions-per-block`, `avg-block-size`, `mempool-count`, `mempool-size`, `transaction-fees`, `miners-revenue`, `avg-confirmation-time`, `difficulty`, `hash-rate`.
-* **Size:** about 1,095 days (3 years), one row per day after merging. Time series, tabular.
+* * **Size:** 1,091 days (29 Nov 2023 – 26 Nov 2026), one row per day after merging. The most recent 218 days are the test set. Time series, tabular.
 * **Download:** `python src/data_download.py` saves the raw JSON in `data/raw/` and a merged file `data/processed/network_daily.csv`. Nothing in `data/` is committed.
 * **Why it fits:** an RL agent cannot be trained on the live Bitcoin network, so it is trained in a simulator. The real data sets the simulator's demand level (tx per block), average transaction weight, fee-rate level and starting backlog for each simulated day. The most recent 20% of days are held out as the test period.
 
