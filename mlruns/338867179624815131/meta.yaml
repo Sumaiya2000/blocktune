@@ -1,0 +1,9 @@
+artifact_location: file:///D:/blocktune/mlruns/338867179624815131
+creation_time: 1795862388262
+effective_trace_archival_retention: null
+experiment_id: '338867179624815131'
+last_update_time: 1795862388262
+lifecycle_stage: active
+name: BlockTune-evaluation
+trace_location: null
+workspace: default

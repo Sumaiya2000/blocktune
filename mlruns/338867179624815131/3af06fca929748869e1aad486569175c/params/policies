@@ -1,0 +1,1 @@
+static_4M,rule_adaptive,lstm_forecast,rl_ppo_lr3e-4_g0.95,rl_sac_lr1e-3_g0.99,rl_sac_lr3e-4_g0.95

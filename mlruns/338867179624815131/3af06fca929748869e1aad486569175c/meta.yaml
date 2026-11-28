@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/blocktune/mlruns/338867179624815131/3af06fca929748869e1aad486569175c/artifacts
+end_time: 1795862390439
+entry_point_name: ''
+experiment_id: '338867179624815131'
+lifecycle_stage: active
+run_id: 3af06fca929748869e1aad486569175c
+run_name: compare_6_policies_30eps
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795862389571
+status: 3
+tags: []
+user_id: Sumaiya
