@@ -1,0 +1,9 @@
+artifact_location: file:///D:/blocktune/mlruns/397624505006975210
+creation_time: 1795858993940
+effective_trace_archival_retention: null
+experiment_id: '397624505006975210'
+last_update_time: 1795858993940
+lifecycle_stage: active
+name: BlockTune-LSTM-baseline
+trace_location: null
+workspace: default
